@@ -1,0 +1,65 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Visiteur" as V
+actor "Utilisateur" as U
+actor "Vendeur" as VEN
+actor "Acheteur" as A
+actor "Administrateur" as AD
+
+rectangle "AutoNova.ma" {
+  
+  usecase "S'inscrire" as UC1
+  usecase "Se connecter" as UC2
+  usecase "Consulter les annonces" as UC3
+  usecase "Rechercher une voiture" as UC4
+  usecase "Voir les détails d'une annonce" as UC5
+  usecase "Comparer des véhicules" as UC6
+  usecase "Diagnostic AI" as UC7
+  usecase "Calculateur coût total" as UC8
+  
+  usecase "Publier une annonce" as UC9
+  usecase "Modifier une annonce" as UC10
+  usecase "Supprimer une annonce" as UC11
+  usecase "Gérer mes annonces" as UC12
+  usecase "Voir Quick Sell Index" as UC13
+  
+  usecase "Ajouter aux favoris" as UC14
+  usecase "Contacter le vendeur" as UC15
+  usecase "Signaler une annonce" as UC16
+  usecase "Évaluer un vendeur" as UC17
+  
+  usecase "Gérer toutes les annonces" as UC18
+  usecase "Gérer les utilisateurs" as UC19
+  usecase "Gérer les signalements" as UC20
+  usecase "Voir les statistiques" as UC21
+  usecase "Vérifier les vendeurs" as UC22
+
+  V --> UC1
+  V --> UC2
+  V --> UC3
+  V --> UC4
+  V --> UC5
+  
+  U --> UC6
+  U --> UC7
+  U --> UC8
+  U --> UC14
+  U --> UC15
+  U --> UC16
+  U --> UC17
+  
+  VEN --> UC9
+  VEN --> UC10
+  VEN --> UC11
+  VEN --> UC12
+  VEN --> UC13
+  
+  AD --> UC18
+  AD --> UC19
+  AD --> UC20
+  AD --> UC21
+  AD --> UC22
+}
+@enduml

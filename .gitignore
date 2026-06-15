@@ -1,0 +1,11 @@
+# Configuration sensible
+config/database.php
+
+# Uploads locaux (on garde le dossier mais pas les photos de test)
+pages/uploads/voitures/*
+!pages/uploads/voitures/.gitkeep
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.log

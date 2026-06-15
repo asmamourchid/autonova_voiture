@@ -1,0 +1,31 @@
+@startuml
+actor Vendeur
+participant "Interface Web" as UI
+participant "Contrôleur\nAnnonce" as Ctrl
+participant "Service\nCarScore" as Score
+participant "Service\nPrixPredictor" as Price
+participant "Base de\ndonnées" as DB
+
+Vendeur -> UI: Remplit formulaire
+UI -> Ctrl: submitForm()
+Ctrl -> Ctrl: validerDonnees()
+
+alt Données valides
+    Ctrl -> Score: calculerCarScore(annee, km, entretien)
+    Score --> Ctrl: car_score
+    
+    Ctrl -> Price: estimerPrix(marque, modele, annee, km)
+    Price --> Ctrl: prix_recommande
+    
+    Ctrl -> DB: INSERT INTO annonces
+    DB --> Ctrl: annonce_id
+    
+    Ctrl -> DB: INSERT INTO logs
+    Ctrl --> UI: success
+    
+    UI -> Vendeur: "Annonce publiée !"
+else Données invalides
+    Ctrl --> UI: error
+    UI -> Vendeur: Afficher erreur
+end
+@enduml
